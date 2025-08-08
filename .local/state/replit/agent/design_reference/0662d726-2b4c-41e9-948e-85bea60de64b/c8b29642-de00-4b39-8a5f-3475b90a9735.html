@@ -1,0 +1,633 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Mining Pro - Cryptocurrency Mining Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.294.0/dist/umd/lucide.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            900: '#0F172A',
+                            800: '#1E293B',
+                            700: '#334155',
+                            600: '#475569'
+                        }
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-dark-900 text-slate-100 font-inter">
+
+    <!-- @COMPONENT: Sidebar Navigation -->
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="hidden lg:flex lg:flex-col w-64 bg-dark-800 border-r border-dark-700">
+            <div class="flex items-center px-6 py-4 border-b border-dark-700">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center">
+                        <i data-lucide="cpu" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <span class="text-xl font-bold">AI Mining Pro</span>
+                </div>
+            </div>
+            
+            <nav class="flex-1 px-4 py-6 space-y-2">
+                <a href="#" class="flex items-center px-3 py-2 text-blue-400 bg-blue-500/10 rounded-lg border border-blue-500/20">
+                    <i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>
+                    Dashboard
+                </a>
+                <a href="#" class="flex items-center px-3 py-2 text-slate-300 hover:text-white hover:bg-dark-700 rounded-lg transition-colors">
+                    <i data-lucide="calculator" class="w-5 h-5 mr-3"></i>
+                    Mining Calculator
+                </a>
+                <a href="#" class="flex items-center px-3 py-2 text-slate-300 hover:text-white hover:bg-dark-700 rounded-lg transition-colors">
+                    <i data-lucide="activity" class="w-5 h-5 mr-3"></i>
+                    Performance Monitor
+                </a>
+                <a href="#" class="flex items-center px-3 py-2 text-slate-300 hover:text-white hover:bg-dark-700 rounded-lg transition-colors">
+                    <i data-lucide="brain-circuit" class="w-5 h-5 mr-3"></i>
+                    AI Predictions
+                </a>
+                <a href="#" class="flex items-center px-3 py-2 text-slate-300 hover:text-white hover:bg-dark-700 rounded-lg transition-colors">
+                    <i data-lucide="dollar-sign" class="w-5 h-5 mr-3"></i>
+                    Cost Analysis
+                </a>
+                <a href="#" class="flex items-center px-3 py-2 text-slate-300 hover:text-white hover:bg-dark-700 rounded-lg transition-colors">
+                    <i data-lucide="settings" class="w-5 h-5 mr-3"></i>
+                    Settings
+                </a>
+            </nav>
+            
+            <div class="p-4 border-t border-dark-700">
+                <div class="flex items-center space-x-3">
+                    <!-- A professional headshot of a person in business attire -->
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=40&h=40" alt="User profile" class="w-10 h-10 rounded-full">
+                    <div>
+                        <p class="text-sm font-medium" data-bind="user.name">John Miner</p>
+                        <p class="text-xs text-slate-400" data-bind="user.plan">Pro Plan</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <!-- @END_COMPONENT: Sidebar Navigation -->
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col overflow-hidden">
+            <!-- @COMPONENT: Top Header -->
+            <header class="bg-dark-800 border-b border-dark-700 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <button class="lg:hidden p-2 text-slate-400 hover:text-white">
+                            <i data-lucide="menu" class="w-5 h-5"></i>
+                        </button>
+                        <div>
+                            <h1 class="text-2xl font-bold">Mining Dashboard</h1>
+                            <p class="text-sm text-slate-400">Real-time monitoring and AI-powered insights</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <div class="hidden sm:flex items-center space-x-2 px-3 py-1 bg-green-500/10 border border-green-500/20 rounded-lg">
+                            <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                            <span class="text-sm text-green-400">Live Data Active</span>
+                        </div>
+                        <button class="p-2 text-slate-400 hover:text-white">
+                            <i data-lucide="bell" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+            <!-- @END_COMPONENT: Top Header -->
+
+            <!-- @COMPONENT: Dashboard Content -->
+            <div class="flex-1 overflow-auto p-6">
+                <!-- Key Metrics Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <!-- @MAP: metrics.map(metric => ( -->
+                    <div class="bg-dark-800 rounded-xl p-6 border border-dark-700">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-2 bg-blue-500/10 rounded-lg">
+                                <i data-lucide="trending-up" class="w-5 h-5 text-blue-400"></i>
+                            </div>
+                            <span class="text-xs text-green-400 flex items-center">
+                                <i data-lucide="arrow-up" class="w-3 h-3 mr-1"></i>
+                                +12.5%
+                            </span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-1" data-bind="metric.value">$1,247.82</h3>
+                        <p class="text-sm text-slate-400" data-bind="metric.label">Daily Profit</p>
+                    </div>
+
+                    <div class="bg-dark-800 rounded-xl p-6 border border-dark-700">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-2 bg-amber-500/10 rounded-lg">
+                                <i data-lucide="zap" class="w-5 h-5 text-amber-400"></i>
+                            </div>
+                            <span class="text-xs text-slate-400">24h avg</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-1" data-bind="metric.value">2.4 TH/s</h3>
+                        <p class="text-sm text-slate-400" data-bind="metric.label">Hash Rate</p>
+                    </div>
+
+                    <div class="bg-dark-800 rounded-xl p-6 border border-dark-700">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-2 bg-green-500/10 rounded-lg">
+                                <i data-lucide="battery" class="w-5 h-5 text-green-400"></i>
+                            </div>
+                            <span class="text-xs text-green-400">Optimal</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-1" data-bind="metric.value">87%</h3>
+                        <p class="text-sm text-slate-400" data-bind="metric.label">Efficiency</p>
+                    </div>
+
+                    <div class="bg-dark-800 rounded-xl p-6 border border-dark-700">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-2 bg-red-500/10 rounded-lg">
+                                <i data-lucide="thermometer" class="w-5 h-5 text-red-400"></i>
+                            </div>
+                            <span class="text-xs text-red-400 flex items-center">
+                                <i data-lucide="arrow-up" class="w-3 h-3 mr-1"></i>
+                                High
+                            </span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-1" data-bind="metric.value">72°C</h3>
+                        <p class="text-sm text-slate-400" data-bind="metric.label">Temperature</p>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+
+                <!-- Charts and Analytics -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <!-- Profitability Chart -->
+                    <div class="bg-dark-800 rounded-xl p-6 border border-dark-700">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-semibold">Profitability Trends</h3>
+                            <div class="flex items-center space-x-2">
+                                <button class="px-3 py-1 text-xs bg-blue-500/10 text-blue-400 border border-blue-500/20 rounded-lg">7D</button>
+                                <button class="px-3 py-1 text-xs text-slate-400 hover:text-white">30D</button>
+                                <button class="px-3 py-1 text-xs text-slate-400 hover:text-white">90D</button>
+                            </div>
+                        </div>
+                        <div class="h-64">
+                            <canvas id="profitChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- AI Predictions -->
+                    <div class="bg-dark-800 rounded-xl p-6 border border-dark-700">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-semibold flex items-center">
+                                <i data-lucide="brain-circuit" class="w-5 h-5 mr-2 text-purple-400"></i>
+                                AI Predictions
+                            </h3>
+                            <div class="flex items-center space-x-1 text-xs text-green-400">
+                                <i data-lucide="trending-up" class="w-3 h-3"></i>
+                                <span>94% Accuracy</span>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 bg-dark-700/50 rounded-lg">
+                                <div>
+                                    <p class="text-sm font-medium">Next 24h Profit</p>
+                                    <p class="text-xs text-slate-400">Based on current trends</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-lg font-bold text-green-400">$1,325</p>
+                                    <p class="text-xs text-green-400">+6.2%</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-4 bg-dark-700/50 rounded-lg">
+                                <div>
+                                    <p class="text-sm font-medium">Weekly Outlook</p>
+                                    <p class="text-xs text-slate-400">Market prediction</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-lg font-bold text-amber-400">$8,920</p>
+                                    <p class="text-xs text-amber-400">Moderate</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-4 bg-dark-700/50 rounded-lg">
+                                <div>
+                                    <p class="text-sm font-medium">Optimal Mining Window</p>
+                                    <p class="text-xs text-slate-400">Next 6 hours</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-lg font-bold text-blue-400">2:00 PM</p>
+                                    <p class="text-xs text-blue-400">Peak efficiency</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mining Calculator and Live Prices -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- Mining Calculator -->
+                    <div class="lg:col-span-2 bg-dark-800 rounded-xl p-6 border border-dark-700">
+                        <h3 class="text-lg font-semibold mb-6 flex items-center">
+                            <i data-lucide="calculator" class="w-5 h-5 mr-2 text-blue-400"></i>
+                            Mining Calculator
+                        </h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Cryptocurrency</label>
+                                    <select class="w-full px-3 py-2 bg-dark-700 border border-dark-600 rounded-lg text-white focus:border-blue-500 focus:outline-none">
+                                        <option>Bitcoin (BTC)</option>
+                                        <option>Ethereum (ETH)</option>
+                                        <option>Litecoin (LTC)</option>
+                                        <option>Dogecoin (DOGE)</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">
+                                        Hash Rate (TH/s)
+                                        <button class="ml-1 text-slate-400 hover:text-white" data-tooltip="Your mining rig's processing power">
+                                            <i data-lucide="help-circle" class="w-3 h-3"></i>
+                                        </button>
+                                    </label>
+                                    <input type="number" value="2.4" class="w-full px-3 py-2 bg-dark-700 border border-dark-600 rounded-lg text-white focus:border-blue-500 focus:outline-none" placeholder="2.4">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Power Consumption (W)</label>
+                                    <input type="number" value="1500" class="w-full px-3 py-2 bg-dark-700 border border-dark-600 rounded-lg text-white focus:border-blue-500 focus:outline-none" placeholder="1500">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Electricity Cost ($/kWh)</label>
+                                    <input type="number" value="0.12" step="0.01" class="w-full px-3 py-2 bg-dark-700 border border-dark-600 rounded-lg text-white focus:border-blue-500 focus:outline-none" placeholder="0.12">
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div class="p-4 bg-dark-700/50 rounded-lg">
+                                    <h4 class="text-sm font-medium mb-3">Estimated Returns</h4>
+                                    <div class="space-y-2">
+                                        <div class="flex justify-between">
+                                            <span class="text-sm text-slate-400">Daily:</span>
+                                            <span class="text-sm font-medium text-green-400">$45.23</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="text-sm text-slate-400">Weekly:</span>
+                                            <span class="text-sm font-medium">$316.61</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="text-sm text-slate-400">Monthly:</span>
+                                            <span class="text-sm font-medium">$1,356.90</span>
+                                        </div>
+                                        <div class="flex justify-between border-t border-dark-600 pt-2">
+                                            <span class="text-sm text-slate-400">Electricity Cost:</span>
+                                            <span class="text-sm font-medium text-red-400">-$4.32/day</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="text-sm font-bold">Net Profit:</span>
+                                            <span class="text-sm font-bold text-green-400">$40.91/day</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <button class="w-full px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white font-medium rounded-lg transition-colors" data-event="click:calculateProfitability">
+                                    Calculate Profitability
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Cryptocurrency Prices -->
+                    <div class="bg-dark-800 rounded-xl p-6 border border-dark-700">
+                        <h3 class="text-lg font-semibold mb-6 flex items-center">
+                            <i data-lucide="coins" class="w-5 h-5 mr-2 text-amber-400"></i>
+                            Live Prices
+                        </h3>
+                        
+                        <div class="space-y-4">
+                            <!-- @MAP: cryptocurrencies.map(crypto => ( -->
+                            <div class="flex items-center justify-between p-3 bg-dark-700/50 rounded-lg hover:bg-dark-700 transition-colors">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center">
+                                        <span class="text-xs font-bold">₿</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium" data-bind="crypto.name">Bitcoin</p>
+                                        <p class="text-xs text-slate-400" data-bind="crypto.symbol">BTC</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm font-medium" data-bind="crypto.price">$43,247</p>
+                                    <p class="text-xs text-green-400" data-bind="crypto.change">+2.34%</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 bg-dark-700/50 rounded-lg hover:bg-dark-700 transition-colors">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                                        <span class="text-xs font-bold">Ξ</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium">Ethereum</p>
+                                        <p class="text-xs text-slate-400">ETH</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm font-medium">$2,587</p>
+                                    <p class="text-xs text-red-400">-1.23%</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 bg-dark-700/50 rounded-lg hover:bg-dark-700 transition-colors">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center">
+                                        <span class="text-xs font-bold">Ł</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium">Litecoin</p>
+                                        <p class="text-xs text-slate-400">LTC</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm font-medium">$72.45</p>
+                                    <p class="text-xs text-green-400">+0.89%</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 bg-dark-700/50 rounded-lg hover:bg-dark-700 transition-colors">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center">
+                                        <span class="text-xs font-bold">Ð</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium">Dogecoin</p>
+                                        <p class="text-xs text-slate-400">DOGE</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm font-medium">$0.087</p>
+                                    <p class="text-xs text-green-400">+5.67%</p>
+                                </div>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                        
+                        <button class="w-full mt-4 px-4 py-2 text-sm text-blue-400 border border-blue-500/20 hover:bg-blue-500/10 rounded-lg transition-colors">
+                            View All Prices
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mining Rigs Performance -->
+                <div class="bg-dark-800 rounded-xl p-6 border border-dark-700">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-semibold flex items-center">
+                            <i data-lucide="server" class="w-5 h-5 mr-2 text-green-400"></i>
+                            Mining Rigs Performance
+                        </h3>
+                        <button class="px-3 py-1 text-sm text-blue-400 border border-blue-500/20 hover:bg-blue-500/10 rounded-lg transition-colors">
+                            Add Rig
+                        </button>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b border-dark-700">
+                                    <th class="text-left py-3 px-4 text-sm font-medium text-slate-400">Rig Name</th>
+                                    <th class="text-left py-3 px-4 text-sm font-medium text-slate-400">Status</th>
+                                    <th class="text-left py-3 px-4 text-sm font-medium text-slate-400">Hash Rate</th>
+                                    <th class="text-left py-3 px-4 text-sm font-medium text-slate-400">Temperature</th>
+                                    <th class="text-left py-3 px-4 text-sm font-medium text-slate-400">Power Usage</th>
+                                    <th class="text-left py-3 px-4 text-sm font-medium text-slate-400">Daily Profit</th>
+                                    <th class="text-left py-3 px-4 text-sm font-medium text-slate-400">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-dark-700">
+                                <!-- @MAP: rigs.map(rig => ( -->
+                                <tr class="hover:bg-dark-700/50 transition-colors">
+                                    <td class="py-4 px-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-10 h-10 bg-green-500/10 rounded-lg flex items-center justify-center">
+                                                <i data-lucide="cpu" class="w-5 h-5 text-green-400"></i>
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-medium" data-bind="rig.name">Mining Rig #1</p>
+                                                <p class="text-xs text-slate-400" data-bind="rig.model">Antminer S19 Pro</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <span class="inline-flex items-center px-2 py-1 text-xs font-medium bg-green-500/10 text-green-400 border border-green-500/20 rounded-full">
+                                            <div class="w-1 h-1 bg-green-400 rounded-full mr-1"></div>
+                                            Online
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4 text-sm" data-bind="rig.hashRate">110 TH/s</td>
+                                    <td class="py-4 px-4">
+                                        <span class="text-sm text-amber-400" data-bind="rig.temperature">68°C</span>
+                                    </td>
+                                    <td class="py-4 px-4 text-sm" data-bind="rig.power">3250W</td>
+                                    <td class="py-4 px-4 text-sm text-green-400" data-bind="rig.profit">$42.35</td>
+                                    <td class="py-4 px-4">
+                                        <div class="flex items-center space-x-2">
+                                            <button class="p-1 text-slate-400 hover:text-white" data-tooltip="View Details">
+                                                <i data-lucide="eye" class="w-4 h-4"></i>
+                                            </button>
+                                            <button class="p-1 text-slate-400 hover:text-white" data-tooltip="Settings">
+                                                <i data-lucide="settings" class="w-4 h-4"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <tr class="hover:bg-dark-700/50 transition-colors">
+                                    <td class="py-4 px-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-10 h-10 bg-blue-500/10 rounded-lg flex items-center justify-center">
+                                                <i data-lucide="cpu" class="w-5 h-5 text-blue-400"></i>
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-medium">Mining Rig #2</p>
+                                                <p class="text-xs text-slate-400">RTX 4090 GPU Rig</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <span class="inline-flex items-center px-2 py-1 text-xs font-medium bg-green-500/10 text-green-400 border border-green-500/20 rounded-full">
+                                            <div class="w-1 h-1 bg-green-400 rounded-full mr-1"></div>
+                                            Online
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4 text-sm">125 MH/s</td>
+                                    <td class="py-4 px-4">
+                                        <span class="text-sm text-red-400">76°C</span>
+                                    </td>
+                                    <td class="py-4 px-4 text-sm">450W</td>
+                                    <td class="py-4 px-4 text-sm text-green-400">$38.92</td>
+                                    <td class="py-4 px-4">
+                                        <div class="flex items-center space-x-2">
+                                            <button class="p-1 text-slate-400 hover:text-white">
+                                                <i data-lucide="eye" class="w-4 h-4"></i>
+                                            </button>
+                                            <button class="p-1 text-slate-400 hover:text-white">
+                                                <i data-lucide="settings" class="w-4 h-4"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <tr class="hover:bg-dark-700/50 transition-colors">
+                                    <td class="py-4 px-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-10 h-10 bg-red-500/10 rounded-lg flex items-center justify-center">
+                                                <i data-lucide="cpu" class="w-5 h-5 text-red-400"></i>
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-medium">Mining Rig #3</p>
+                                                <p class="text-xs text-slate-400">Antminer L7</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <span class="inline-flex items-center px-2 py-1 text-xs font-medium bg-red-500/10 text-red-400 border border-red-500/20 rounded-full">
+                                            <div class="w-1 h-1 bg-red-400 rounded-full mr-1"></div>
+                                            Offline
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4 text-sm text-slate-500">-- TH/s</td>
+                                    <td class="py-4 px-4">
+                                        <span class="text-sm text-slate-500">--°C</span>
+                                    </td>
+                                    <td class="py-4 px-4 text-sm text-slate-500">0W</td>
+                                    <td class="py-4 px-4 text-sm text-slate-500">$0.00</td>
+                                    <td class="py-4 px-4">
+                                        <div class="flex items-center space-x-2">
+                                            <button class="p-1 text-slate-400 hover:text-white">
+                                                <i data-lucide="eye" class="w-4 h-4"></i>
+                                            </button>
+                                            <button class="p-1 text-slate-400 hover:text-white">
+                                                <i data-lucide="settings" class="w-4 h-4"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- @END_MAP )) -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: Dashboard Content -->
+        </main>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div class="lg:hidden fixed bottom-0 left-0 right-0 bg-dark-800 border-t border-dark-700 px-4 py-2">
+        <div class="flex items-center justify-around">
+            <button class="flex flex-col items-center p-2 text-blue-400">
+                <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                <span class="text-xs mt-1">Dashboard</span>
+            </button>
+            <button class="flex flex-col items-center p-2 text-slate-400">
+                <i data-lucide="calculator" class="w-5 h-5"></i>
+                <span class="text-xs mt-1">Calculator</span>
+            </button>
+            <button class="flex flex-col items-center p-2 text-slate-400">
+                <i data-lucide="activity" class="w-5 h-5"></i>
+                <span class="text-xs mt-1">Monitor</span>
+            </button>
+            <button class="flex flex-col items-center p-2 text-slate-400">
+                <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+                <span class="text-xs mt-1">AI</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        (function() {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        })();
+
+        // Initialize Chart.js for profitability chart
+        (function() {
+            const ctx = document.getElementById('profitChart');
+            if (ctx) {
+                const chart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                        datasets: [{
+                            label: 'Daily Profit ($)',
+                            data: [1200, 1150, 1300, 1250, 1400, 1350, 1247],
+                            borderColor: '#3B82F6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: {
+                                    color: 'rgba(148, 163, 184, 0.1)'
+                                },
+                                ticks: {
+                                    color: '#94A3B8'
+                                }
+                            },
+                            y: {
+                                grid: {
+                                    color: 'rgba(148, 163, 184, 0.1)'
+                                },
+                                ticks: {
+                                    color: '#94A3B8',
+                                    callback: function(value) {
+                                        return '$' + value;
+                                    }
+                                }
+                            }
+                        },
+                        elements: {
+                            point: {
+                                radius: 4,
+                                hoverRadius: 6
+                            }
+                        }
+                    }
+                });
+            }
+        })();
+
+        // TODO: Implement real-time data updates using WebSocket connections
+        // TODO: Add form validation for mining calculator inputs
+        // TODO: Implement API calls for live cryptocurrency prices
+        // TODO: Add notification system for rig status changes
+        // TODO: Implement user authentication and settings persistence
+    </script>
+</body>
+</html>
