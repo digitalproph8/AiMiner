@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(222.2 84% 4.9%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(222.2 84% 4.9%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(222.2 84% 4.9%);
+  --primary: hsl(203.8863 88.2845% 53.1373%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(210 40% 98%);
+  --secondary-foreground: hsl(222.2 84% 4.9%);
+  --muted: hsl(210 40% 96%);
+  --muted-foreground: hsl(215.4 16.3% 46.9%);
+  --accent: hsl(210 40% 96%);
+  --accent-foreground: hsl(222.2 84% 4.9%);
+  --destructive: hsl(0 84.2% 60.2%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(214.3 31.8% 91.4%);
+  --input: hsl(214.3 31.8% 91.4%);
+  --ring: hsl(203.8863 88.2845% 53.1373%);
+  --radius: 1.3rem;
+  
+  /* Dark theme colors from design */
+  --dark-900: hsl(222.2 84% 4.9%);
+  --dark-800: hsl(217.2 32.6% 17.5%);
+  --dark-700: hsl(215 20.2% 25.1%);
+  --dark-600: hsl(215 13.8% 34.1%);
+  
+  /* Additional colors */
+  --blue-400: hsl(213.1 93.9% 67.8%);
+  --blue-500: hsl(217.2 91.2% 59.8%);
+  --green-400: hsl(142.1 76.2% 36.3%);
+  --green-500: hsl(142.1 70.6% 45.3%);
+  --amber-400: hsl(43.3 96.4% 56.3%);
+  --red-400: hsl(0 84.2% 60.2%);
+  --purple-400: hsl(270.7 91% 65.1%);
+  
+  --font-inter: 'Inter', sans-serif;
+}
+
+.dark {
+  --background: hsl(222.2 84% 4.9%);
+  --foreground: hsl(210 40% 98%);
+  --card: hsl(217.2 32.6% 17.5%);
+  --card-foreground: hsl(210 40% 98%);
+  --popover: hsl(222.2 84% 4.9%);
+  --popover-foreground: hsl(210 40% 98%);
+  --primary: hsl(203.8863 88.2845% 53.1373%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(217.2 32.6% 17.5%);
+  --secondary-foreground: hsl(210 40% 98%);
+  --muted: hsl(217.2 32.6% 17.5%);
+  --muted-foreground: hsl(215 20.2% 65.1%);
+  --accent: hsl(217.2 32.6% 17.5%);
+  --accent-foreground: hsl(210 40% 98%);
+  --destructive: hsl(0 84.2% 60.2%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(215 20.2% 25.1%);
+  --input: hsl(217.2 32.6% 17.5%);
+  --ring: hsl(203.8863 88.2845% 53.1373%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-inter antialiased;
+  }
+}
+
+@layer utilities {
+  .bg-dark-900 {
+    background-color: var(--dark-900);
+  }
+  .bg-dark-800 {
+    background-color: var(--dark-800);
+  }
+  .bg-dark-700 {
+    background-color: var(--dark-700);
+  }
+  .bg-dark-600 {
+    background-color: var(--dark-600);
+  }
+  .border-dark-700 {
+    border-color: var(--dark-700);
+  }
+  .text-blue-400 {
+    color: var(--blue-400);
+  }
+  .text-green-400 {
+    color: var(--green-400);
+  }
+  .text-amber-400 {
+    color: var(--amber-400);
+  }
+  .text-red-400 {
+    color: var(--red-400);
+  }
+  .text-purple-400 {
+    color: var(--purple-400);
+  }
+  .bg-blue-500\/10 {
+    background-color: hsla(217.2, 91.2%, 59.8%, 0.1);
+  }
+  .bg-green-500\/10 {
+    background-color: hsla(142.1, 70.6%, 45.3%, 0.1);
+  }
+  .bg-amber-500\/10 {
+    background-color: hsla(43.3, 96.4%, 56.3%, 0.1);
+  }
+  .bg-red-500\/10 {
+    background-color: hsla(0, 84.2%, 60.2%, 0.1);
+  }
+  .border-blue-500\/20 {
+    border-color: hsla(217.2, 91.2%, 59.8%, 0.2);
+  }
+  .border-green-500\/20 {
+    border-color: hsla(142.1, 70.6%, 45.3%, 0.2);
+  }
+  .font-inter {
+    font-family: var(--font-inter);
+  }
+}
