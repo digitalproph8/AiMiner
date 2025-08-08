@@ -59,7 +59,7 @@ export default function LivePrices() {
       
       <CardContent>
         <div className="space-y-4">
-          {cryptocurrencies?.map((crypto: any) => {
+          {cryptocurrencies && Array.isArray(cryptocurrencies) ? cryptocurrencies.map((crypto: any) => {
             const icon = cryptoIcons[crypto.symbol as keyof typeof cryptoIcons];
             const priceChange = parseFloat(crypto.priceChange24h);
             const isPositive = priceChange >= 0;
@@ -88,7 +88,7 @@ export default function LivePrices() {
                 </div>
               </div>
             );
-          })}
+          }) : <p className="text-slate-400">No data available</p>}
         </div>
         
         <Button 

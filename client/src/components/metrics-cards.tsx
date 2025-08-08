@@ -2,8 +2,17 @@ import { useQuery } from "@tanstack/react-query";
 import { TrendingUp, Zap, Battery, Thermometer, ArrowUp } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 
+interface DashboardMetrics {
+  dailyProfit: string;
+  hashRate: string;
+  efficiency: string;
+  temperature: string;
+  onlineRigs: number;
+  totalRigs: number;
+}
+
 export default function MetricsCards() {
-  const { data: metrics, isLoading } = useQuery({
+  const { data: metrics, isLoading } = useQuery<DashboardMetrics>({
     queryKey: ["/api/dashboard-metrics"],
     refetchInterval: 30000, // Refresh every 30 seconds
   });
@@ -29,7 +38,7 @@ export default function MetricsCards() {
   const metricsData = [
     {
       title: "Daily Profit",
-      value: `$${metrics.dailyProfit}`,
+      value: `$${metrics?.dailyProfit || '0.00'}`,
       change: "+12.5%",
       icon: TrendingUp,
       iconColor: "text-blue-400",
@@ -38,7 +47,7 @@ export default function MetricsCards() {
     },
     {
       title: "Hash Rate",
-      value: `${metrics.hashRate} TH/s`,
+      value: `${metrics?.hashRate || '0.00'} TH/s`,
       change: "24h avg",
       icon: Zap,
       iconColor: "text-amber-400",
@@ -47,7 +56,7 @@ export default function MetricsCards() {
     },
     {
       title: "Efficiency",
-      value: `${metrics.efficiency}%`,
+      value: `${metrics?.efficiency || '0'}%`,
       change: "Optimal",
       icon: Battery,
       iconColor: "text-green-400",
@@ -56,7 +65,7 @@ export default function MetricsCards() {
     },
     {
       title: "Temperature",
-      value: `${metrics.temperature}°C`,
+      value: `${metrics?.temperature || '0'}°C`,
       change: "High",
       icon: Thermometer,
       iconColor: "text-red-400",

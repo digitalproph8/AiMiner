@@ -4,7 +4,8 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 
 export default function AiPredictions() {
   const { data: predictions, isLoading } = useQuery({
-    queryKey: ["/api/ai-predictions", { cryptocurrency: "BTC" }],
+    queryKey: ["/api/ai-predictions"],
+    queryFn: () => fetch("/api/ai-predictions?cryptocurrency=BTC").then(res => res.json()),
     refetchInterval: 60000, // Refresh every minute
   });
 
@@ -57,7 +58,7 @@ export default function AiPredictions() {
             </div>
             <div className="text-right">
               <p className="text-lg font-bold text-green-400">
-                ${predictions?.predictions?.['24h']?.profit || '1,325'}
+                ${(predictions && predictions.predictions) ? predictions.predictions['24h']?.profit || '1,325' : '1,325'}
               </p>
               <p className="text-xs text-green-400">+6.2%</p>
             </div>
@@ -70,7 +71,7 @@ export default function AiPredictions() {
             </div>
             <div className="text-right">
               <p className="text-lg font-bold text-amber-400">
-                ${predictions?.predictions?.['7d']?.profit || '8,920'}
+                ${(predictions && predictions.predictions) ? predictions.predictions['7d']?.profit || '8,920' : '8,920'}
               </p>
               <p className="text-xs text-amber-400">Moderate</p>
             </div>

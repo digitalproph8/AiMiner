@@ -10,6 +10,11 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Dashboard} />
+      <Route path="/calculator" component={Dashboard} />
+      <Route path="/monitor" component={Dashboard} />
+      <Route path="/predictions" component={Dashboard} />
+      <Route path="/costs" component={Dashboard} />
+      <Route path="/settings" component={Dashboard} />
       <Route component={NotFound} />
     </Switch>
   );

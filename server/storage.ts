@@ -148,6 +148,7 @@ export class MemStorage implements IStorage {
     const cryptocurrency: Cryptocurrency = { 
       ...crypto, 
       id, 
+      marketCap: crypto.marketCap || null,
       lastUpdated: new Date() 
     };
     this.cryptocurrencies.set(crypto.symbol, cryptocurrency);
@@ -180,6 +181,9 @@ export class MemStorage implements IStorage {
     const miningRig: MiningRig = { 
       ...rig, 
       id, 
+      temperature: rig.temperature || null,
+      isOnline: rig.isOnline ?? true,
+      dailyProfit: rig.dailyProfit || null,
       createdAt: new Date() 
     };
     this.miningRigs.set(id, miningRig);
@@ -211,6 +215,7 @@ export class MemStorage implements IStorage {
     const miningMetric: MiningMetrics = { 
       ...metrics, 
       id, 
+      rigId: metrics.rigId || null,
       timestamp: new Date() 
     };
     this.miningMetrics.push(miningMetric);

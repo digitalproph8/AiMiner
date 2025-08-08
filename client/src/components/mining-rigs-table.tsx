@@ -65,7 +65,7 @@ export default function MiningRigsTable() {
               </tr>
             </thead>
             <tbody className="divide-y divide-dark-700">
-              {rigs?.map((rig: any) => (
+              {rigs && Array.isArray(rigs) ? rigs.map((rig: any) => (
                 <tr key={rig.id} className="hover:bg-dark-700/50 transition-colors">
                   <td className="py-4 px-4">
                     <div className="flex items-center space-x-3">
@@ -121,7 +121,7 @@ export default function MiningRigsTable() {
                     </div>
                   </td>
                 </tr>
-              ))}
+              )) : <tr><td colSpan={7} className="text-center py-4 text-slate-400">No rigs available</td></tr>}
             </tbody>
           </table>
         </div>
